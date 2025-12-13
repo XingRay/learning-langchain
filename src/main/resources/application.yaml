@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: learning-langchain
+
+server:
+  port: 9000
+
+logging:
+  level:
+    root: info
+    # 设置 langchain4j 包的日志级别
+    dev.langchain4j: debug
+    # 或者更具体地控制某些类
+    dev.langchain4j.model.openai: debug
+
+ai:
+  deepseek:
+    api-key: sk-c0ce963972e14ed5bb6950557aeb3ffb
+    base-url: https://api.deepseek.com
+    model-name: deepseek-chat
