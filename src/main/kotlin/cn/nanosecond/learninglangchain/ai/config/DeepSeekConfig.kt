@@ -1,4 +1,4 @@
-package cn.nanosecond.learninglangchain.config
+package cn.nanosecond.learninglangchain.ai.config
 
 import org.springframework.beans.factory.annotation.Value
 

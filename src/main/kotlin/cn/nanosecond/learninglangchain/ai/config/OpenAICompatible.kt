@@ -1,4 +1,4 @@
-package cn.nanosecond.learninglangchain.config
+package cn.nanosecond.learninglangchain.ai.config
 
 data class OpenAICompatible(
     val apikey: String,

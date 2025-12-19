@@ -1,9 +1,23 @@
+server:
+  port: 9000
+
 spring:
   application:
     name: learning-langchain
+  mongodb:
+    uri: mongodb://localhost:27017/chat_memory_db
 
-server:
-  port: 9000
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/guiguxiaozhi?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: root
+    password: 123456
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 600000
+      max-lifetime: 1800000
 
 logging:
   level:
@@ -13,8 +27,25 @@ logging:
     # 或者更具体地控制某些类
     dev.langchain4j.model.openai: debug
 
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true # 自动将数据库下划线命名映射为Java驼峰命名
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 在控制台打印SQL语句，便于调试
+    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
+  global-config:
+    db-config:
+      id-type: assign_id # 使用雪花算法自动生成主键ID
+
 ai:
   deepseek:
-    api-key: sk-c0ce963972e14ed5bb6950557aeb3ffb
+    api-key: sk-59eae33bddb34acc96ee1673824b7478
     base-url: https://api.deepseek.com
     model-name: deepseek-chat
+
+langchain4j:
+  community:
+    dashscope:
+      chat-model:
+        api-key: sk-fbbd8f21f2104ac59a70212c0d3dc29a
+        model-name: qwen3-max
+#        base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
